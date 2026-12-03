@@ -1,0 +1,40 @@
+@page "/"
+@using HistoryTimeline.Core
+@inject IHttpClientFactory HttpClientFactory
+
+<PageTitle>History Timeline</PageTitle>
+
+<h1>History Timeline</h1>
+
+@if (health is null && error is null)
+{
+    <p>Checking API...</p>
+}
+else if (error is not null)
+{
+    <p style="color:red">API not reachable: @error</p>
+}
+else
+{
+    <p>API status: <strong>@health!.Status</strong> (checked @health.CheckedUtc.ToLocalTime())</p>
+}
+
+<p>Date formatting check: @HistoricalDate.FormatYear(-499, isCirca: true) | @HistoricalDate.FormatYear(33) | @HistoricalDate.FormatYear(1066)</p>
+
+@code {
+    private HealthDto? health;
+    private string? error;
+
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            var client = HttpClientFactory.CreateClient("HistoryApi");
+            health = await client.GetFromJsonAsync<HealthDto>("api/health");
+        }
+        catch (Exception ex)
+        {
+            error = ex.Message;
+        }
+    }
+}

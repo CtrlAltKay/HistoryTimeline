@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="HistoryTimeline.Api/HistoryTimeline.Api.csproj" />
+  <Project Path="HistoryTimeline.Core/HistoryTimeline.Core.csproj" />
+  <Project Path="HistoryTimeline.Web/HistoryTimeline.Web.csproj" />
+</Solution>
